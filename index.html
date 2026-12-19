@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تسجيل الدخول | JoJo Accessories</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1e293b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --bg: #bae6fd;
+      --card-bg: #e0f2fe;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #93c5fd;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Cairo", sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .auth-wrapper {
+      width: 100%;
+      max-width: 960px;
+      background: var(--card-bg);
+      border-radius: 22px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+    }
+
+    /* جانب الفورم (على اليمين) */
+    .form-side {
+      background: var(--card-bg);
+      padding: 48px 42px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .form-header {
+      margin-bottom: 28px;
+    }
+
+    .form-header h2 {
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .form-header p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .alert {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      margin-bottom: 18px;
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    .alert.show {
+      display: block;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--primary);
+    }
+
+    .input-box {
+      position: relative;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      background: #ffffff;
+    }
+
+    .form-group input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .toggle-pass {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .form-options {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+      font-size: 13.5px;
+    }
+
+    .remember {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .forgot-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.99);
+    }
+
+    .signup-text {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .signup-text a {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* الجانب الترحيبي الأزرق (على الشمال) */
+    .brand-side {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 48px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .brand-logo {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      text-align: right;
+    }
+
+    .brand-logo span {
+      color: #7dd3fc;
+    }
+
+    .brand-content h1 {
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.35;
+      margin-bottom: 14px;
+    }
+
+    .brand-content p {
+      color: #cbd5e1;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .brand-features {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 24px;
+      font-size: 14px;
+      color: #e2e8f0;
+    }
+
+    .brand-footer {
+      font-size: 13px;
+      color: #94a3b8;
+    }
+
+    @media (max-width: 768px) {
+      .auth-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .brand-side {
+        padding: 32px 26px;
+      }
+      .brand-content h1 {
+        font-size: 24px;
+      }
+      .form-side {
+        padding: 32px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-wrapper">
+    <!-- جانب تسجيل الدخول (على اليمين) -->
+    <section class="form-side">
+      <div class="form-header">
+        <h2>أهلاً بعودتك</h2>
+        <p>أدخل بياناتك للمتابعة إلى حسابك</p>
+      </div>
+
+      <div id="errorBox" class="alert" role="alert"></div>
+
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="loginName">الاسم</label>
+          <input
+            type="text"
+            id="loginName"
+            autocomplete="name"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password">كلمة المرور</label>
+          <div class="input-box">
+            <input
+              type="password"
+              id="password"
+              placeholder="••••••••"
+              autocomplete="current-password"
+              required
+            />
+            <button type="button" class="toggle-pass" id="togglePass">إظهار</button>
+          </div>
+        </div>
+
+        <div class="form-options">
+          <label class="remember">
+            <input type="checkbox" id="rememberMe" />
+            تذكرني
+          </label>
+          <a href="#" class="forgot-link" id="forgotLink">نسيت كلمة المرور؟</a>
+        </div>
+
+        <button type="submit" class="btn-primary">تسجيل الدخول</button>
+      </form>
+
+      <p class="signup-text">
+        معندكش حساب؟ <a href="signup.html">أنشئ حساب جديد</a>
+      </p>
+    </section>
+
+    <!-- الجانب الترحيبي الأزرق (على الشمال) -->
+    <section class="brand-side">
+      <div class="brand-logo" dir="ltr">JoJo <span>Accessories</span></div>
+
+      <div class="brand-content">
+        <h1>كل اللي تحتاجه في مكان واحد وبأفضل سعر</h1>
+        <p>
+          سجّل دخولك عشان تتصفح أحدث الإكسسوارات، وتستفيد من الخصومات الحصرية،
+          وتتابع طلباتك خطوة بخطوة.
+        </p>
+        <div class="brand-features">
+          <span>✓ عروض وخصومات متجددة يومياً</span>
+          <span>✓ طلب سريع وإتمام شراء آمن</span>
+          <span>✓ متابعة فورية لحالة الأوردر</span>
+        </div>
+      </div>
+
+      <div class="brand-footer">© 2026 JoJo Accessories — جميع الحقوق محفوظة</div>
+    </section>
+  </div>
+
+  <script>
+    const loginForm = document.getElementById("loginForm");
+    const loginNameInput = document.getElementById("loginName");
+    const passwordInput = document.getElementById("password");
+    const togglePass = document.getElementById("togglePass");
+    const errorBox = document.getElementById("errorBox");
+    const forgotLink = document.getElementById("forgotLink");
+
+    // إظهار وإخفاء كلمة المرور
+    togglePass.addEventListener("click", () => {
+      const isPassword = passwordInput.type === "password";
+      passwordInput.type = isPassword ? "text" : "password";
+      togglePass.textContent = isPassword ? "إخفاء" : "إظهار";
+    });
+
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.classList.add("show");
+    }
+
+    function hideError() {
+      errorBox.classList.remove("show");
+    }
+
+    forgotLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      alert("ميزة استعادة كلمة المرور تتطلب التواصل مع إدارة المتجر أو ربطها بـ Backend.");
+    });
+
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      hideError();
+
+      const enteredName = loginNameInput.value.trim().toLowerCase();
+      const password = passwordInput.value;
+
+      if (!enteredName || !password) {
+        showError("من فضلك اكتب الاسم وكلمة المرور.");
+        return;
+      }
+
+      // 1) التحقق من حساب الأدمن
+      if (enteredName === "admin is jody" && password === "2014") {
+        localStorage.setItem(
+          "currentUser",
+          JSON.stringify({ name: "جودي", role: "admin" })
+        );
+        window.location.href = "admin.html";
+        return;
+      }
+
+      // 2) البحث في قائمة الحسابات المسجلة من صفحة signup.html
+      const users = JSON.parse(localStorage.getItem("users") || "[]");
+      const foundUser = users.find(
+        (u) => u.name && u.name.trim().toLowerCase() === enteredName
+      );
+
+      if (!foundUser) {
+        showError("الاسم ده غير مسجل عندنا، من فضلك أنشئ حساب جديد الأول.");
+        return;
+      }
+
+      if (foundUser.password !== password) {
+        showError("كلمة المرور غير صحيحة.");
+        return;
+      }
+
+      // حفظ المستخدم الحالي والدخول للمتجر
+      localStorage.setItem(
+        "currentUser",
+        JSON.stringify({ name: foundUser.name, phone: foundUser.phone, role: "customer" })
+      );
+      window.location.href = "home.html";
+    });
+  </script>
+</body>
+</html>

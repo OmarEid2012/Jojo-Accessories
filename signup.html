@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إنشاء حساب جديد | JoJo Accessories</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1e293b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --bg: #bae6fd;
+      --card-bg: #e0f2fe;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #93c5fd;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Cairo", sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .auth-wrapper {
+      width: 100%;
+      max-width: 960px;
+      background: var(--card-bg);
+      border-radius: 22px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+    }
+
+    .form-side {
+      background: var(--card-bg);
+      padding: 42px 42px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .form-header {
+      margin-bottom: 24px;
+    }
+
+    .form-header h2 {
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .form-header p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .alert {
+      display: none;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .alert.show {
+      display: block;
+    }
+
+    .alert.error {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    .alert.success {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #bbf7d0;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--primary);
+    }
+
+    .input-box {
+      position: relative;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      background: #ffffff;
+    }
+
+    .form-group input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .toggle-pass {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px;
+      margin-top: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.99);
+    }
+
+    .login-text {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .login-text a {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .brand-side {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 48px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .brand-logo {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      text-align: right;
+    }
+
+    .brand-logo span {
+      color: #7dd3fc;
+    }
+
+    .brand-content h1 {
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.35;
+      margin-bottom: 14px;
+    }
+
+    .brand-content p {
+      color: #cbd5e1;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .brand-features {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 24px;
+      font-size: 14px;
+      color: #e2e8f0;
+    }
+
+    .brand-footer {
+      font-size: 13px;
+      color: #94a3b8;
+    }
+
+    @media (max-width: 768px) {
+      .auth-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .form-side {
+        padding: 32px 24px;
+      }
+      .brand-side {
+        padding: 32px 26px;
+      }
+      .brand-content h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-wrapper">
+    <section class="form-side">
+      <div class="form-header">
+        <h2>إنشاء حساب جديد</h2>
+        <p>اكتب بياناتك وابدأ التسوق في ثوانٍ</p>
+      </div>
+
+      <div id="alertBox" class="alert" role="alert"></div>
+
+      <form id="signupForm" novalidate>
+        <div class="form-group">
+          <label for="fullName">الاسم</label>
+          <input type="text" id="fullName" required />
+        </div>
+
+        <div class="form-group">
+          <label for="phone">رقم الهاتف</label>
+          <input type="tel" id="phone" placeholder="01xxxxxxxxx" required />
+        </div>
+
+        <div class="form-group">
+          <label for="password">كلمة المرور</label>
+          <div class="input-box">
+            <input type="password" id="password" placeholder="6 أحرف أو أرقام على الأقل" required />
+            <button type="button" class="toggle-pass" id="togglePass">إظهار</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">تأكيد كلمة المرور</label>
+          <div class="input-box">
+            <input type="password" id="confirmPassword" placeholder="أعد كتابة كلمة المرور" required />
+            <button type="button" class="toggle-pass" id="toggleConfirm">إظهار</button>
+          </div>
+        </div>
+
+        <button type="submit" id="signupBtn" class="btn-primary">إنشاء الحساب</button>
+      </form>
+
+      <p class="login-text">
+        عندك حساب بالفعل؟ <a href="index.html">تسجيل الدخول</a>
+      </p>
+    </section>
+
+    <section class="brand-side">
+      <div class="brand-logo" dir="ltr">JoJo <span>Accessories</span></div>
+
+      <div class="brand-content">
+        <h1>انضم لعالم الإكسسوارات المميزة</h1>
+        <p>
+          اعمل حسابك المجاني عشان تحفظ بيانات التوصيل، وتتابع طلباتك بسهولة،
+          وتوصلك أحدث العروض والخصومات أول بأول.
+        </p>
+        <div class="brand-features">
+          <span>✓ تسجيل سريع وسهل في دقيقة واحدة</span>
+          <span>✓ حفظ بياناتك لطلبات أسرع في المرات الجاية</span>
+          <span>✓ خصومات وعروض خاصة للأعضاء الجدد</span>
+        </div>
+      </div>
+
+      <div class="brand-footer">© 2026 JoJo Accessories — جميع الحقوق محفوظة</div>
+    </section>
+  </div>
+
+  <script>
+    var signupForm = document.getElementById("signupForm");
+    var fullNameInput = document.getElementById("fullName");
+    var phoneInput = document.getElementById("phone");
+    var passwordInput = document.getElementById("password");
+    var confirmPasswordInput = document.getElementById("confirmPassword");
+    var togglePass = document.getElementById("togglePass");
+    var toggleConfirm = document.getElementById("toggleConfirm");
+    var alertBox = document.getElementById("alertBox");
+
+    function setupToggle(btn, input) {
+      btn.addEventListener("click", function () {
+        if (input.type === "password") {
+          input.type = "text";
+          btn.textContent = "إخفاء";
+        } else {
+          input.type = "password";
+          btn.textContent = "إظهار";
+        }
+      });
+    }
+
+    setupToggle(togglePass, passwordInput);
+    setupToggle(toggleConfirm, confirmPasswordInput);
+
+    function showAlert(msg, type) {
+      alertBox.textContent = msg;
+      alertBox.className = "alert show " + (type || "error");
+    }
+
+    function hideAlert() {
+      alertBox.className = "alert";
+    }
+
+    function readUsers() {
+      try {
+        var raw = localStorage.getItem("users");
+        var parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    signupForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      hideAlert();
+
+      var name = fullNameInput.value.trim();
+      var phone = phoneInput.value.trim();
+      var password = passwordInput.value;
+      var confirmPassword = confirmPasswordInput.value;
+
+      if (!name || !phone || !password || !confirmPassword) {
+        showAlert("من فضلك املي جميع الحقول المطلوبة.", "error");
+        return;
+      }
+
+      if (password.length < 6) {
+        showAlert("كلمة المرور لازم تكون 6 أحرف أو أرقام على الأقل.", "error");
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        showAlert("كلمة المرور وتأكيد كلمة المرور غير متطابقتين.", "error");
+        return;
+      }
+
+      if (name.toLowerCase() === "admin is jody") {
+        showAlert("الاسم ده غير متاح، اكتب اسم تاني.", "error");
+        return;
+      }
+
+      try {
+        var users = readUsers();
+        var exists = users.some(function (u) {
+          return u && u.name && u.name.trim().toLowerCase() === name.toLowerCase();
+        });
+
+        if (exists) {
+          showAlert("الاسم ده مسجل قبل كده، تقدر تدخل من صفحة تسجيل الدخول.", "error");
+          return;
+        }
+
+        users.push({
+          name: name,
+          phone: phone,
+          password: password,
+          createdAt: new Date().toISOString()
+        });
+
+        localStorage.setItem("users", JSON.stringify(users));
+        showAlert("تم إنشاء حسابك وحفظه بنجاح! جاري تحويلك لصفحة تسجيل الدخول...", "success");
+
+        setTimeout(function () {
+          window.location.href = "index.html";
+        }, 1200);
+      } catch (err) {
+        showAlert("حدث خطأ أثناء حفظ البيانات: " + err.message, "error");
+      }
+    });
+  </script>
+</body>
+</html>

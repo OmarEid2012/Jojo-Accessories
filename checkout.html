@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إتمام الطلب | JoJo Accessories</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0f172a;
+      --navy-2: #1e3a8a;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --bg: #e0f2fe;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #bfdbfe;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Cairo", sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .navbar {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #ffffff;
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.16);
+    }
+
+    .brand-logo {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    .brand-logo span {
+      color: #7dd3fc;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      position: relative;
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .icon-btn svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .badge-circle {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      background: var(--danger);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      min-width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 5px;
+    }
+
+    .back-link {
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 28px auto 60px;
+      padding: 0 20px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .page-sub {
+      color: var(--muted);
+      font-size: 14.5px;
+      margin-bottom: 24px;
+    }
+
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      padding: 26px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+    }
+
+    .card h2 {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .alert {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .alert.show {
+      display: block;
+    }
+
+    .alert.error {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      font-size: 14.5px;
+      outline: none;
+    }
+
+    .form-group textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .payment-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .pay-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: #f8fafc;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pay-option input {
+      width: auto;
+      accent-color: var(--accent);
+    }
+
+    .summary-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .summary-thumb {
+      width: 56px;
+      height: 56px;
+      min-width: 56px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #bae6fd 0%, #e0f2fe 100%);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      overflow: hidden;
+    }
+
+    .summary-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .summary-info {
+      flex: 1;
+    }
+
+    .summary-item-name {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .summary-item-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .summary-item-price {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .promo-row {
+      display: flex;
+      gap: 8px;
+      margin: 16px 0;
+    }
+
+    .promo-row input {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .promo-btn {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .promo-msg {
+      font-size: 13px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .totals {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14.5px;
+    }
+
+    .total-line {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+    }
+
+    .total-line.grand {
+      margin-top: 8px;
+      padding-top: 12px;
+      border-top: 2px solid var(--border);
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 18px;
+      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 16.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* درج الكوبونات (الجرس) */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      z-index: 90;
+    }
+
+    .overlay.show {
+      display: block;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      max-width: 390px;
+      height: 100vh;
+      background: #f0f9ff;
+      box-shadow: 10px 0 30px rgba(15, 23, 42, 0.2);
+      z-index: 100;
+      transform: translateX(-100%);
+      transition: transform 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .close-drawer {
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .coupon-card {
+      background: #ffffff;
+      border: 1.5px dashed var(--accent);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .coupon-code {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .coupon-pct {
+      font-size: 13px;
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .apply-chip-btn {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .empty-box,
+    .success-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 46px 26px;
+      text-align: center;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+    }
+
+    .success-icon {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: #dcfce7;
+      color: var(--success);
+      font-size: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+    }
+
+    .order-id-pill {
+      display: inline-block;
+      background: #dbeafe;
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 16px;
+      padding: 8px 20px;
+      border-radius: 999px;
+      margin: 12px 0 18px;
+    }
+
+    .btn-home {
+      display: inline-block;
+      padding: 12px 28px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 15.5px;
+      font-weight: 800;
+    }
+
+    @media (max-width: 860px) {
+      .checkout-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-row,
+      .payment-options {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <a href="home.html" class="brand-logo" dir="ltr">JoJo <span>Accessories</span></a>
+    <div class="nav-actions">
+      <button type="button" id="openCouponsBtn" class="icon-btn" title="أكواد الخصم المتاحة" aria-label="أكواد الخصم المتاحة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+        </svg>
+        <span id="couponsCount" class="badge-circle" style="display: none;">0</span>
+      </button>
+      <a href="home.html" class="back-link">رجوع للمتجر</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="checkoutView">
+      <h1 class="page-title">إتمام الطلب</h1>
+      <p class="page-sub">اكملي بيانات التوصيل وتأكدي من تفاصيل الأوردر قبل التأكيد.</p>
+
+      <div id="emptyCartBox" class="empty-box" style="display: none;">
+        <h2>سلة المشتريات فاضية</h2>
+        <p>مفيش منتجات في سلتك حالياً. ارجعي للمتجر واختاري المنتجات اللي تعجبك.</p>
+        <a href="home.html" class="btn-home">العودة للمتجر</a>
+      </div>
+
+      <div id="checkoutGrid" class="checkout-grid">
+        <section class="card">
+          <h2>بيانات التوصيل والدفع</h2>
+          <div id="alertBox" class="alert" role="alert"></div>
+
+          <form id="checkoutForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="customerName">الاسم</label>
+                <input type="text" id="customerName" required />
+              </div>
+
+              <div class="form-group">
+                <label for="customerPhone">رقم الهاتف</label>
+                <input type="tel" id="customerPhone" placeholder="01xxxxxxxxx" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="customerCity">المحافظة / المدينة</label>
+              <input type="text" id="customerCity" placeholder="مثال: القاهرة - مدينة نصر" required />
+            </div>
+
+            <div class="form-group">
+              <label for="customerAddress">العنوان بالتفصيل</label>
+              <textarea id="customerAddress" placeholder="اسم الشارع، رقم العمارة، الدور، الشقة" required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="orderNotes">ملاحظات إضافية (اختياري)</label>
+              <input type="text" id="orderNotes" placeholder="أي تفاصيل تانية تحبي توصليها" />
+            </div>
+
+            <div class="form-group">
+              <label>طريقة الدفع</label>
+              <div class="payment-options">
+                <label class="pay-option">
+                  <input type="radio" name="paymentMethod" value="كاش" checked />
+                  كاش
+                </label>
+                <label class="pay-option">
+                  <input type="radio" name="paymentMethod" value="فودافون كاش" />
+                  فودافون كاش
+                </label>
+              </div>
+            </div>
+
+            <button type="submit" class="submit-btn">تأكيد الطلب</button>
+          </form>
+        </section>
+
+        <aside class="card">
+          <h2>ملخص الطلب</h2>
+          <div id="summaryItems"></div>
+
+          <div class="promo-row">
+            <input type="text" id="promoInput" placeholder="كود الخصم (اختياري)" />
+            <button type="button" id="applyPromoBtn" class="promo-btn">تطبيق</button>
+          </div>
+          <div id="promoMsg" class="promo-msg"></div>
+
+          <div class="totals">
+            <div class="total-line">
+              <span>مجموع المنتجات:</span>
+              <span id="subtotalText">0 ج.م</span>
+            </div>
+            <div class="total-line" id="discountRow" style="display: none; color: #15803d;">
+              <span>قيمة الخصم:</span>
+              <span id="discountText">0 ج.م</span>
+            </div>
+            <div class="total-line">
+              <span>مصاريف الشحن:</span>
+              <span id="shippingText">40 ج.م</span>
+            </div>
+            <div class="total-line grand">
+              <span>الإجمالي النهائي:</span>
+              <span id="grandTotalText">0 ج.م</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <section id="successView" class="success-box" style="display: none;">
+      <div class="success-icon">✓</div>
+      <h2>تم تسجيل طلبك بنجاح!</h2>
+      <div id="confirmedOrderId" class="order-id-pill"></div>
+      <p>
+        طلبك وصلنا وهنبدأ نجهزه فوراً.<br />
+        تقدري تشوفي تفاصيل الطلب وحالته في أي وقت من علامة <strong>الساعة</strong> في صفحة المتجر.
+      </p>
+      <a href="home.html" class="btn-home">العودة للمتجر</a>
+    </section>
+  </main>
+
+  <div id="overlay" class="overlay"></div>
+
+  <!-- درج أكواد الخصم (الجرس في Checkout) -->
+  <aside id="couponsDrawer" class="drawer">
+    <div class="drawer-header">
+      <h3>أكواد الخصم المتاحة</h3>
+      <button type="button" id="closeCouponsBtn" class="close-drawer">×</button>
+    </div>
+    <div id="couponsList" class="drawer-body"></div>
+  </aside>
+
+  <script>
+    window.addEventListener("DOMContentLoaded", function () {
+      function safeRead(key, fallback) {
+        try {
+          var raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function safeWrite(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (e) {}
+      }
+
+      var currentUser = safeRead("currentUser", null);
+      var userKey = currentUser && currentUser.name ? currentUser.name.trim().toLowerCase() : "guest";
+      var cartStorageKey = "cart_" + userKey;
+
+      var cart = safeRead(cartStorageKey, []);
+      if (!Array.isArray(cart)) cart = [];
+
+      var allProducts = safeRead("products", []);
+      if (!Array.isArray(allProducts)) allProducts = [];
+
+      var SHIPPING_FEE = 40;
+      var appliedDiscountPercent = 0;
+
+      var emptyCartBox = document.getElementById("emptyCartBox");
+      var checkoutGrid = document.getElementById("checkoutGrid");
+      var summaryItems = document.getElementById("summaryItems");
+      var subtotalText = document.getElementById("subtotalText");
+      var discountRow = document.getElementById("discountRow");
+      var discountText = document.getElementById("discountText");
+      var shippingText = document.getElementById("shippingText");
+      var grandTotalText = document.getElementById("grandTotalText");
+      var promoInput = document.getElementById("promoInput");
+      var applyPromoBtn = document.getElementById("applyPromoBtn");
+      var promoMsg = document.getElementById("promoMsg");
+      var alertBox = document.getElementById("alertBox");
+      var checkoutForm = document.getElementById("checkoutForm");
+      var customerName = document.getElementById("customerName");
+      var customerPhone = document.getElementById("customerPhone");
+      var customerCity = document.getElementById("customerCity");
+      var customerAddress = document.getElementById("customerAddress");
+      var orderNotes = document.getElementById("orderNotes");
+      var checkoutView = document.getElementById("checkoutView");
+      var successView = document.getElementById("successView");
+      var confirmedOrderId = document.getElementById("confirmedOrderId");
+
+      var couponsCount = document.getElementById("couponsCount");
+      var couponsDrawer = document.getElementById("couponsDrawer");
+      var couponsList = document.getElementById("couponsList");
+      var overlay = document.getElementById("overlay");
+
+      if (currentUser) {
+        if (currentUser.name) customerName.value = currentUser.name;
+        if (currentUser.phone) customerPhone.value = currentUser.phone;
+      }
+
+      function showAlert(msg) {
+        alertBox.textContent = msg;
+        alertBox.className = "alert show error";
+      }
+
+      function getProductVisual(item) {
+        var prod = allProducts.find(function (p) { return p.id === item.id; });
+        var icon = (prod && prod.icon) ? prod.icon : "💎";
+        var image = (prod && prod.image) ? prod.image : "";
+        var bgHex = "#bae6fd";
+
+        if (prod && Array.isArray(prod.colors) && item.color) {
+          var matchedColor = prod.colors.find(function (c) { return c.name === item.color; });
+          if (matchedColor) {
+            if (matchedColor.hex) bgHex = matchedColor.hex;
+            if (matchedColor.image) image = matchedColor.image;
+          }
+        }
+        return { icon: icon, image: image, bgHex: bgHex };
+      }
+
+      function getSubtotal() {
+        var sum = 0;
+        cart.forEach(function (item) { sum += Number(item.price) * Number(item.qty); });
+        return sum;
+      }
+
+      function renderSummary() {
+        if (cart.length === 0) {
+          emptyCartBox.style.display = "block";
+          checkoutGrid.style.display = "none";
+          return;
+        }
+
+        emptyCartBox.style.display = "none";
+        checkoutGrid.style.display = "grid";
+        summaryItems.innerHTML = "";
+
+        cart.forEach(function (item) {
+          var visual = getProductVisual(item);
+          var thumbContent = visual.image ? '<img src="' + visual.image + '" alt="' + item.name + '" />' : visual.icon;
+          var colorMeta = item.color ? "اللون: " + item.color + " — " : "";
+
+          var row = document.createElement("div");
+          row.className = "summary-item";
+          row.innerHTML =
+            '<div class="summary-thumb" style="background:linear-gradient(135deg,' + visual.bgHex + ' 0%,#e0f2fe 100%);">' + thumbContent + '</div>' +
+            '<div class="summary-info">' +
+              '<div class="summary-item-name">' + item.name + '</div>' +
+              '<div class="summary-item-meta">' + colorMeta + 'الكمية: ' + item.qty + '</div>' +
+            '</div>' +
+            '<div class="summary-item-price">' + (item.price * item.qty) + ' ج.م</div>';
+          summaryItems.appendChild(row);
+        });
+
+        var subtotal = getSubtotal();
+        var discountAmount = Math.round(subtotal * (appliedDiscountPercent / 100));
+        var grandTotal = subtotal - discountAmount + SHIPPING_FEE;
+
+        subtotalText.textContent = subtotal + " ج.م";
+        shippingText.textContent = SHIPPING_FEE + " ج.م";
+
+        if (discountAmount > 0) {
+          discountRow.style.display = "flex";
+          discountText.textContent = "-" + discountAmount + " ج.م (" + appliedDiscountPercent + "%)";
+        } else {
+          discountRow.style.display = "none";
+        }
+
+        grandTotalText.textContent = grandTotal + " ج.م";
+      }
+
+      function applyPromoCode(rawCode) {
+        var code = rawCode.trim().toLowerCase();
+        if (!code) {
+          promoMsg.style.color = "#dc2626";
+          promoMsg.textContent = "اكتبي كود الخصم الأول.";
+          return;
+        }
+
+        var coupons = safeRead("coupons", []);
+        if (!Array.isArray(coupons)) coupons = [];
+        var found = coupons.find(function (c) { return c.code && c.code.trim().toLowerCase() === code; });
+
+        if (!found) {
+          appliedDiscountPercent = 0;
+          promoMsg.style.color = "#dc2626";
+          promoMsg.textContent = "كود الخصم غير صحيح أو منتهي.";
+          renderSummary();
+          return;
+        }
+
+        appliedDiscountPercent = Number(found.percent) || 0;
+        promoMsg.style.color = "#15803d";
+        promoMsg.textContent = "تم تطبيق خصم " + appliedDiscountPercent + "% بنجاح!";
+        renderSummary();
+      }
+
+      applyPromoBtn.addEventListener("click", function () {
+        applyPromoCode(promoInput.value);
+      });
+
+      // جرس الكوبونات
+      function updateCouponsBadge() {
+        var coupons = safeRead("coupons", []);
+        if (!Array.isArray(coupons)) coupons = [];
+        if (coupons.length > 0) {
+          couponsCount.textContent = String(coupons.length);
+          couponsCount.style.display = "inline-flex";
+        } else {
+          couponsCount.style.display = "none";
+        }
+      }
+
+      function renderCouponsDrawer() {
+        var coupons = safeRead("coupons", []);
+        if (!Array.isArray(coupons)) coupons = [];
+        couponsList.innerHTML = "";
+
+        if (coupons.length === 0) {
+          couponsList.innerHTML = '<div style="text-align:center;color:#475569;padding:24px;">لا توجد أكواد خصم متاحة حالياً.</div>';
+          return;
+        }
+
+        coupons.forEach(function (c) {
+          var card = document.createElement("div");
+          card.className = "coupon-card";
+          card.innerHTML =
+            '<div>' +
+              '<div class="coupon-code" dir="ltr">' + c.code + '</div>' +
+              '<div class="coupon-pct">خصم ' + c.percent + '% على طلبك</div>' +
+            '</div>' +
+            '<button type="button" class="apply-chip-btn">تطبيق</button>';
+
+          card.querySelector(".apply-chip-btn").addEventListener("click", function () {
+            promoInput.value = c.code;
+            applyPromoCode(c.code);
+            closeCoupons();
+          });
+
+          couponsList.appendChild(card);
+        });
+      }
+
+      function closeCoupons() {
+        couponsDrawer.classList.remove("open");
+        overlay.classList.remove("show");
+      }
+
+      document.getElementById("openCouponsBtn").addEventListener("click", function () {
+        renderCouponsDrawer();
+        couponsDrawer.classList.add("open");
+        overlay.classList.add("show");
+      });
+      document.getElementById("closeCouponsBtn").addEventListener("click", closeCoupons);
+      overlay.addEventListener("click", closeCoupons);
+
+      checkoutForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        alertBox.className = "alert";
+
+        var name = customerName.value.trim();
+        var phone = customerPhone.value.trim();
+        var city = customerCity.value.trim();
+        var address = customerAddress.value.trim();
+        var notes = orderNotes.value.trim();
+        var selectedPaymentEl = document.querySelector('input[name="paymentMethod"]:checked');
+        var paymentMethod = selectedPaymentEl ? selectedPaymentEl.value : "كاش";
+
+        if (!name || !phone || !city || !address) {
+          showAlert("من فضلك املي كل بيانات التوصيل المطلوبة.");
+          return;
+        }
+
+        if (cart.length === 0) {
+          showAlert("السلة فاضية!");
+          return;
+        }
+
+        var subtotal = getSubtotal();
+        var discountAmount = Math.round(subtotal * (appliedDiscountPercent / 100));
+        var total = subtotal - discountAmount + SHIPPING_FEE;
+
+        var orders = safeRead("orders", []);
+        if (!Array.isArray(orders)) orders = [];
+
+        var orderId = "JJ-" + String(Date.now()).slice(-5);
+        orders.unshift({
+          id: orderId,
+          customerKey: userKey,
+          customerName: name,
+          phone: phone,
+          city: city,
+          address: address,
+          notes: notes,
+          paymentMethod: paymentMethod,
+          items: cart,
+          subtotal: subtotal,
+          discountAmount: discountAmount,
+          shipping: SHIPPING_FEE,
+          total: total,
+          status: "قيد المراجعة",
+          createdAt: new Date().toISOString()
+        });
+
+        safeWrite("orders", orders);
+        safeWrite(cartStorageKey, []);
+
+        confirmedOrderId.textContent = "رقم الطلب: " + orderId;
+        checkoutView.style.display = "none";
+        successView.style.display = "block";
+      });
+
+      renderSummary();
+      updateCouponsBadge();
+    });
+  </script>
+</body>
+</html>
