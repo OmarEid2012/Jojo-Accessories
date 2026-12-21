@@ -357,7 +357,37 @@
       alert("ميزة استعادة كلمة المرور تتطلب التواصل مع إدارة المتجر أو ربطها بـ Backend.");
     });
 
-    loginForm.addEventListener("submit", (e) => {
+    var CLOUD_URL = "https://script.google.com/macros/s/AKfycbwx09UNCYe6cH_AZ9izZHqxhhWXs844rPzac5T46Soj3c6BwuL8y0CkItgJoq1Rb5HJwA/exec";
+    var SHARED_KEYS = ["products", "categories", "coupons", "offers", "orders", "users"];
+
+    function cloudSave(key, value) {
+      return fetch(CLOUD_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ key: key, value: value })
+      }).then(function (r) { return r.json(); });
+    }
+
+    function cloudLoadAll() {
+      return fetch(CLOUD_URL + "?t=" + Date.now())
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          if (!data || typeof data !== "object") return false;
+          SHARED_KEYS.forEach(function (k) {
+            if (Object.prototype.hasOwnProperty.call(data, k) && data[k] !== "" && data[k] !== "null") {
+              try {
+                var parsed = typeof data[k] === "string" ? JSON.parse(data[k]) : data[k];
+                localStorage.setItem(k, JSON.stringify(parsed));
+              } catch (e) {}
+            }
+          });
+          return true;
+        });
+    }
+
+    cloudLoadAll().catch(function () {});
+
+    loginForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       hideError();
 
@@ -379,7 +409,8 @@
         return;
       }
 
-      // 2) البحث في قائمة الحسابات المسجلة من صفحة signup.html
+      // 2) البحث في قائمة الحسابات المسجلة من صفحة signup.html (مع تحديث أونلاين)
+      try { await cloudLoadAll(); } catch (err) {}
       const users = JSON.parse(localStorage.getItem("users") || "[]");
       const foundUser = users.find(
         (u) => u.name && u.name.trim().toLowerCase() === enteredName
