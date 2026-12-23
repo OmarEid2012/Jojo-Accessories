@@ -1067,10 +1067,41 @@
         }
       }
 
+      var CLOUD_URL = "https://script.google.com/macros/s/AKfycbwx09UNCYe6cH_AZ9izZHqxhhWXs844rPzac5T46Soj3c6BwuL8y0CkItgJoq1Rb5HJwA/exec";
+      var SHARED_KEYS = ["products", "categories", "coupons", "offers", "orders", "users"];
+
+      function cloudSave(key, value) {
+        return fetch(CLOUD_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ key: key, value: value })
+        }).then(function (r) { return r.json(); });
+      }
+
+      function cloudLoadAll() {
+        return fetch(CLOUD_URL + "?t=" + Date.now())
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            if (!data || typeof data !== "object") return false;
+            SHARED_KEYS.forEach(function (k) {
+              if (Object.prototype.hasOwnProperty.call(data, k) && data[k] !== "" && data[k] !== "null") {
+                try {
+                  var parsed = typeof data[k] === "string" ? JSON.parse(data[k]) : data[k];
+                  localStorage.setItem(k, JSON.stringify(parsed));
+                } catch (e) {}
+              }
+            });
+            return true;
+          });
+      }
+
       function safeWrite(key, value) {
         try {
           localStorage.setItem(key, JSON.stringify(value));
         } catch (e) {}
+        if (SHARED_KEYS.indexOf(key) !== -1) {
+          cloudSave(key, value).catch(function () {});
+        }
       }
 
       var currentUser = safeRead("currentUser", null);
@@ -1591,6 +1622,16 @@
       renderProducts();
       renderCart();
       updateNotifBadge();
+
+      cloudLoadAll().then(function () {
+        var freshProducts = safeRead("products", null);
+        if (Array.isArray(freshProducts)) {
+          products = freshProducts;
+        }
+        renderCategoriesBar();
+        renderProducts();
+        updateNotifBadge();
+      }).catch(function () {});
     });
   </script>
 </body>
