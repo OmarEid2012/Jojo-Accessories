@@ -789,14 +789,78 @@
         }
       }
 
+
+      var CLOUD_URL = "https://script.google.com/macros/s/AKfycbwx09UNCYe6cH_AZ9izZHqxhhWXs844rPzac5T46Soj3c6BwuL8y0CkItgJoq1Rb5HJwA/exec";
+      var SHARED_KEYS = ["products", "categories", "coupons", "offers", "orders", "users"];
+
+      function cloudSave(key, value) {
+        return fetch(CLOUD_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ key: key, value: value })
+        }).then(function (r) { return r.json(); });
+      }
+
+      function cloudLoadAll() {
+        return fetch(CLOUD_URL + "?t=" + Date.now())
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            if (!data || typeof data !== "object") return false;
+            SHARED_KEYS.forEach(function (k) {
+              if (Object.prototype.hasOwnProperty.call(data, k) && data[k] !== "" && data[k] !== "null") {
+                try {
+                  var parsed = typeof data[k] === "string" ? JSON.parse(data[k]) : data[k];
+                  localStorage.setItem(k, JSON.stringify(parsed));
+                } catch (e) {}
+              }
+            });
+            return true;
+          });
+      }
+
       function safeWrite(key, value) {
+        var jsonStr = "";
         try {
-          localStorage.setItem(key, JSON.stringify(value));
-          return true;
+          jsonStr = JSON.stringify(value);
+          localStorage.setItem(key, jsonStr);
         } catch (e) {
           showToast("مساحة تخزين المتصفح امتلأت، استخدمي صور أصغر.");
           return false;
         }
+        if (SHARED_KEYS.indexOf(key) !== -1) {
+          if (jsonStr.length > 48000) {
+            showToast("حجم البيانات كبير على الشيت، استخدمي صور أقل أو أصغر.");
+            return false;
+          }
+          cloudSave(key, value).catch(function () {
+            showToast("تعذر الحفظ أونلاين، تأكدي من الإنترنت.");
+          });
+        }
+        return true;
+      }
+
+      function compressImageFile(file, callback) {
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          var img = new Image();
+          img.onload = function () {
+            var canvas = document.createElement("canvas");
+            var maxSide = 360;
+            var w = img.width;
+            var h = img.height;
+            if (w > maxSide || h > maxSide) {
+              if (w >= h) { h = Math.round(h * maxSide / w); w = maxSide; }
+              else { w = Math.round(w * maxSide / h); h = maxSide; }
+            }
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+            callback(canvas.toDataURL("image/jpeg", 0.58));
+          };
+          img.onerror = function () { callback(ev.target.result); };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
       }
 
       var currentUser = safeRead("currentUser", null);
@@ -945,13 +1009,11 @@
           mainImgPreview.style.display = "none";
           return;
         }
-        var reader = new FileReader();
-        reader.onload = function (ev) {
-          uploadedMainImage = ev.target.result;
+        compressImageFile(file, function (compressed) {
+          uploadedMainImage = compressed;
           mainImgPreview.src = uploadedMainImage;
           mainImgPreview.style.display = "block";
-        };
-        reader.readAsDataURL(file);
+        });
       });
 
       // صفوف الألوان الديناميكية بعلامة +
@@ -979,13 +1041,11 @@
             preview.style.display = "none";
             return;
           }
-          var r = new FileReader();
-          r.onload = function (ev) {
-            row.setAttribute("data-img", ev.target.result);
-            preview.src = ev.target.result;
+          compressImageFile(f, function (compressed) {
+            row.setAttribute("data-img", compressed);
+            preview.src = compressed;
             preview.style.display = "block";
-          };
-          r.readAsDataURL(f);
+          });
         });
 
         row.querySelector(".plus-row-btn").addEventListener("click", function () {
@@ -1323,7 +1383,19 @@
       renderProducts();
       renderCoupons();
       renderOffers();
+
+      cloudLoadAll().then(function () {
+        renderStats();
+        renderCategories();
+        renderOrders();
+        renderProducts();
+        renderCoupons();
+        renderOffers();
+      }).catch(function () {});
     });
   </script>
 </body>
 </html>
+
+           
+              
